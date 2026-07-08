@@ -16,6 +16,11 @@
   --ink-700: #1e3247;
   --white: #FFFFFF;
 
+  /* Màu chuẩn theo logo gốc (đo trực tiếp từ file logo) */
+  --logo-green: #25AF88;
+  --logo-blue: #14A9CD;
+  --logo-blue-text: #0E93B7; /* xanh dương logo đã chỉnh đủ tương phản cho chữ */
+
   /* Neutrals */
   --gray-50: #f7f9fb;
   --gray-100: #eef2f6;
@@ -169,6 +174,27 @@ body[data-page="contact"] .nav-link[data-nav="contact"] {
 .hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
 .hero h1 { font-size: clamp(32px, 5.4vw, 56px); line-height: 1.08; letter-spacing: -0.02em; }
 .hero h1 .grad { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Headline: JOBO theo màu logo + phần chữ còn lại nhỏ hơn, xanh dương logo */
+.hero-title { display: block; }
+.hero-jobo {
+  display: block;
+  font-size: clamp(46px, 9vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.hero-jobo .jb-g { color: var(--logo-green); }
+.hero-jobo .jb-b { color: var(--logo-blue); }
+.hero-tagline {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(19px, 2.9vw, 30px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+  color: var(--logo-blue-text);
+}
 .hero__lead { margin: 22px 0 30px; font-size: clamp(17px, 2vw, 20px); color: var(--gray-600); max-width: 540px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero__trust { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 34px; }
@@ -201,7 +227,7 @@ body[data-page="contact"] .nav-link[data-nav="contact"] {
 .hero__photo {
   position: relative;
   border-radius: var(--r-xl);
-  background: linear-gradient(160deg, #132a3f 0%, #0b1622 100%);
+  background: linear-gradient(160deg, #dbe8ef 0%, #b9cfda 100%);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   aspect-ratio: 1 / 1;
