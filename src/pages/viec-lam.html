@@ -1,0 +1,19 @@
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="/index.html">Trang chủ</a> › <span>Việc làm</span></div>
+    <h1>Việc làm đang tuyển</h1>
+    <p>Chọn công việc phù hợp tại các Khu Công Nghiệp. Để lại thông tin hoặc gọi hotline {{phone}} để được tư vấn miễn phí.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="jobs-toolbar" role="group" aria-label="Lọc việc làm theo khu vực">
+      {{JOBS_FILTERS}}
+    </div>
+    <div class="grid grid-3">{{JOBS_LIST}}</div>
+    <div class="jobs-empty hidden text-center" style="padding:48px 0">
+      <p style="color:var(--text-muted);font-size:17px">Chưa có việc làm ở khu vực này. Vui lòng gọi <a href="tel:{{phoneRaw}}" style="color:var(--green-600);font-weight:700">{{phone}}</a> để được tư vấn.</p>
+    </div>
+  </div>
+</section>

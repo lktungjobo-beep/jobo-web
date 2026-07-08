@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{baseUrl}}{{path}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JOBO">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{baseUrl}}/assets/img/og-image.svg">
+  <meta property="og:url" content="{{baseUrl}}{{path}}">
+  <meta name="theme-color" content="#3EBD8C">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/css/styles.css" as="style">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body data-page="{{page}}">
+{{header}}
+<main id="main">
+{{content}}
+</main>
+{{footer}}
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

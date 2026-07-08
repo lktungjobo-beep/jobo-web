@@ -1,0 +1,22 @@
+{
+  "name": "JOBO",
+  "slogan": "Việc Tìm Người",
+  "legalName": "Công ty Cổ phần Nhân lực JOBO",
+  "domain": "jobo.vn",
+  "baseUrl": "https://jobo.vn",
+  "phone": "0833 996 888",
+  "phoneRaw": "0833996888",
+  "email": "lktung.jobo@gmail.com",
+  "address": "LK40, Đại Lộ Vinh - Cửa Lò, P. Vinh Hưng, T. Nghệ An",
+  "facebook": "https://www.facebook.com/share/191QZdX6KE/?mibextid=wwXIfr",
+  "zalo": "0833996888",
+  "web3formsKey": "YOUR_WEB3FORMS_ACCESS_KEY",
+  "partners": [
+    "Luxshare ICT",
+    "Goertek",
+    "Foxconn",
+    "Everwin",
+    "FuWing",
+    "Masan"
+  ]
+}

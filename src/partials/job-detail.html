@@ -1,0 +1,57 @@
+<section class="section">
+  <div class="container">
+    <div class="crumbs" style="margin-bottom:20px"><a href="/index.html">Trang chủ</a> › <a href="/viec-lam.html">Việc làm</a> › <span>{{JOB_TITLE}}</span></div>
+    <div class="job-hero">
+      <div class="job-hero__top">
+        <div class="job-card__logo" style="width:64px;height:64px;font-size:24px">{{JOB_INITIAL}}</div>
+        <div>
+          <div class="job-card__company" style="margin-bottom:4px">{{JOB_COMPANY}}</div>
+          <h1>{{JOB_TITLE}}</h1>
+        </div>
+      </div>
+      <div class="job-hero__badges">
+        <span class="info-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>{{JOB_LOCATION}}</span>
+        <span class="info-pill" style="color:var(--green-600);font-weight:800"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>{{JOB_SALARY}}</span>
+        <span class="info-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>{{JOB_CATEGORY}}</span>
+      </div>
+    </div>
+
+    <div class="job-detail">
+      <div class="prose">
+        <p style="font-size:17px;color:var(--gray-600);margin-bottom:8px">{{JOB_SUMMARY}}</p>
+        <h2>Quyền lợi</h2>
+        <ul class="check-list">{{JOB_BENEFITS}}</ul>
+        <h2>Yêu cầu công việc</h2>
+        <ul class="check-list">{{JOB_REQUIREMENTS}}</ul>
+        <h2>Cách ứng tuyển</h2>
+        <p style="color:var(--gray-600);font-size:16px">Gọi ngay hotline <a href="tel:{{phoneRaw}}" style="color:var(--green-600);font-weight:700">{{phone}}</a> hoặc điền form bên cạnh. JOBO hỗ trợ hoàn thiện hồ sơ và sắp xếp phỏng vấn — hoàn toàn miễn phí.</p>
+      </div>
+
+      <aside class="apply-box">
+        <h3>Ứng tuyển vị trí này</h3>
+        <p>Để lại thông tin, JOBO gọi lại tư vấn miễn phí.</p>
+        <a href="tel:{{phoneRaw}}" class="btn btn-primary btn-block">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Gọi {{phone}}
+        </a>
+        <form data-web3form novalidate style="margin-top:6px">
+          <input type="hidden" name="access_key" value="{{web3formsKey}}">
+          <input type="hidden" name="subject" value="[JOBO] Ứng tuyển: {{JOB_TITLE}} - {{JOB_COMPANY}}">
+          <input type="hidden" name="from_name" value="Website JOBO">
+          <input type="hidden" name="position" value="{{JOB_TITLE}} - {{JOB_COMPANY}}">
+          <input type="checkbox" name="botcheck" tabindex="-1" style="display:none" aria-hidden="true">
+          <div class="form-status" role="alert" aria-live="polite"></div>
+          <div class="field">
+            <label for="a-name">Họ và tên <span class="req">*</span></label>
+            <input id="a-name" name="name" type="text" required autocomplete="name" placeholder="Nguyễn Văn A">
+          </div>
+          <div class="field">
+            <label for="a-phone">Số điện thoại <span class="req">*</span></label>
+            <input id="a-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx">
+          </div>
+          <button type="submit" class="btn btn-outline btn-block">Gửi đăng ký</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>

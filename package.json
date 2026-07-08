@@ -1,0 +1,16 @@
+{
+  "name": "jobo-website",
+  "version": "1.0.0",
+  "description": "Website JOBO — Việc Tìm Người. Cung ứng & tuyển dụng lao động phổ thông KCN.",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node server.js",
+    "dev": "node build.js && node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "JOBO",
+  "license": "UNLICENSED"
+}
