@@ -103,7 +103,6 @@ function renderPage({ title, description, page, path: urlPath, content }) {
     alternateName: site.name,
     url: site.baseUrl,
     telephone: site.phone,
-    email: site.email,
     address: { '@type': 'PostalAddress', streetAddress: site.address, addressCountry: 'VN' },
     sameAs: [site.facebook],
   });
