@@ -398,26 +398,14 @@ body[data-page="contact"] .nav-link[data-nav="contact"] {
 .page-hero h1 { font-size: clamp(28px,5vw,44px); margin-bottom: 12px; }
 .page-hero p { color: var(--gray-600); font-size: 18px; max-width: 620px; }
 
-/* Page hero with blurred photo background + scrim */
-.page-hero--photo {
-  position: relative;
-  background: #0b1f2e url('/assets/img/about-hero-bg.jpg') center bottom / cover no-repeat;
-  min-height: clamp(360px, 42vw, 520px);
-  display: flex;
-  align-items: flex-start;
-  padding: clamp(26px, 4vw, 44px) 0 0;
-  overflow: hidden;
+/* About page: breadcrumb bar + full banner image */
+.crumb-bar { padding: 18px 0 0; }
+.about-banner { padding: 14px 0 4px; }
+.about-banner img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
 }
-.page-hero--photo::before {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(9,26,40,.82) 0%, rgba(9,26,40,.5) 26%, rgba(9,26,40,.08) 52%, rgba(9,26,40,0) 66%);
-}
-.page-hero--photo .container { position: relative; z-index: 1; }
-.page-hero--photo h1 { color: #fff; }
-.page-hero--photo p { color: rgba(255,255,255,.92); }
-.page-hero--photo .crumbs { color: rgba(255,255,255,.72); }
-.page-hero--photo .crumbs a { color: rgba(255,255,255,.9); }
-.page-hero--photo .crumbs a:hover { color: #fff; }
 .crumbs { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
 .crumbs a:hover { color: var(--green-600); }
 
