@@ -1,6 +1,7 @@
 [
   {
     "slug": "luxshare-ict-nghe-an",
+    "image": "/assets/img/jobs/luxshare-ict-nghe-an.jpg",
     "title": "Công nhân Lắp ráp Linh kiện Điện tử",
     "company": "Luxshare ICT",
     "region": "Nghệ An",
@@ -27,6 +28,7 @@
   },
   {
     "slug": "goertek-bac-ninh",
+    "image": "/assets/img/jobs/goertek-bac-ninh.jpg",
     "title": "Công nhân Sản xuất",
     "company": "Goertek",
     "region": "Bắc Ninh",
@@ -52,6 +54,7 @@
   },
   {
     "slug": "luxshare-ict-bac-giang",
+    "image": "/assets/img/jobs/luxshare-ict-bac-giang.jpg",
     "title": "Công nhân Lắp ráp Linh kiện Điện tử",
     "company": "Luxshare ICT",
     "region": "Bắc Giang",
@@ -76,6 +79,7 @@
   },
   {
     "slug": "fuwing-tu-dong-hoa-nghe-an",
+    "image": "/assets/img/jobs/fuwing-tu-dong-hoa-nghe-an.jpg",
     "title": "Nhân viên Tự động hoá",
     "company": "FuWing Interconnect Technology (Nghệ An)",
     "region": "Nghệ An",

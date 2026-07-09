@@ -123,7 +123,10 @@ function renderPage({ title, description, page, path: urlPath, content }) {
 function renderJob(j) {
   const benefits = j.benefits.map((b) => `<li>${iconCheck}<span>${esc(b)}</span></li>`).join('\n');
   const reqs = j.requirements.map((r) => `<li>${iconCheck}<span>${esc(r)}</span></li>`).join('\n');
-  let content = jobTpl
+  let content = jobTpl;
+  if (!j.image) content = content.replace(/\s*<div class="job-banner">[\s\S]*?<\/div>/, '');
+  content = content
+    .replace(/\{\{JOB_IMAGE\}\}/g, j.image || '')
     .replace(/\{\{JOB_TITLE\}\}/g, esc(j.title))
     .replace(/\{\{JOB_COMPANY\}\}/g, esc(j.company))
     .replace(/\{\{JOB_INITIAL\}\}/g, initial(j.company))
