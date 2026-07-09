@@ -175,17 +175,14 @@ body[data-page="contact"] .nav-link[data-nav="contact"] {
 .hero h1 { font-size: clamp(32px, 5.4vw, 56px); line-height: 1.08; letter-spacing: -0.02em; }
 .hero h1 .grad { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* Headline: JOBO theo màu logo + phần chữ còn lại nhỏ hơn, xanh dương logo */
+/* Headline: logo JOBO thật + phần chữ còn lại nhỏ hơn, xanh dương logo */
 .hero-title { display: block; }
-.hero-jobo {
+.hero-logo {
+  height: clamp(64px, 11vw, 104px);
+  width: auto;
   display: block;
-  font-size: clamp(46px, 9vw, 88px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  margin-bottom: 6px;
 }
-.hero-jobo .jb-g { color: var(--logo-green); }
-.hero-jobo .jb-b { color: var(--logo-blue); }
 .hero-tagline {
   display: block;
   margin-top: 14px;
