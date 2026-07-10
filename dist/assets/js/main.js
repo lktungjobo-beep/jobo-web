@@ -2,6 +2,17 @@
 (function () {
   'use strict';
 
+  // Theme (light/dark) toggle
+  var themeBtn = document.querySelector('.theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('jobo-theme', next); } catch (e) {}
+    });
+  }
+
   // Mobile nav toggle
   var toggle = document.querySelector('.nav__toggle');
   var links = document.querySelector('.nav__links');
