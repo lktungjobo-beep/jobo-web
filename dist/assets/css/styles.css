@@ -406,6 +406,23 @@ body[data-page="contact"] .nav-link[data-nav="contact"] {
 .page-hero h1 { font-size: clamp(28px,5vw,44px); margin-bottom: 12px; }
 .page-hero p { color: var(--gray-600); font-size: 18px; max-width: 620px; }
 
+/* Page hero split: text + image */
+.page-hero--split .page-hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 44px;
+  align-items: center;
+}
+.page-hero__media img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+}
+@media (max-width: 820px) {
+  .page-hero--split .page-hero__grid { grid-template-columns: 1fr; gap: 26px; }
+  .page-hero__media { max-width: 520px; }
+}
+
 /* About page: breadcrumb bar + full banner image */
 .crumb-bar { padding: 18px 0 0; }
 .about-banner { padding: 14px 0 4px; }
