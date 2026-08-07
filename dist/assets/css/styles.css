@@ -506,7 +506,185 @@ body[data-page="contact"] .nav-link[data-nav="contact"] {
 .fab a svg { width: 26px; height: 26px; }
 @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(62,189,140,.5); } 50% { box-shadow: 0 0 0 12px rgba(62,189,140,0); } }
 
+/* ============================================================
+   CHATBOT — Trợ lý tư vấn JOBO
+   ============================================================ */
+/* thuộc tính hidden phải thắng mọi display của component bên dưới */
+[hidden] { display: none !important; }
+
+.chat-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: var(--z-toast);
+  width: 60px; height: 60px; border-radius: var(--r-full);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gradient); color: #fff;
+  box-shadow: var(--shadow-brand);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.chat-fab:hover { transform: translateY(-2px) scale(1.04); }
+.chat-fab:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.chat-fab svg { width: 27px; height: 27px; transition: opacity .18s ease, transform .18s ease; }
+.chat-fab__close { position: absolute; opacity: 0; transform: rotate(-90deg); }
+.chat-fab.is-open .chat-fab__open { opacity: 0; transform: rotate(90deg); }
+.chat-fab.is-open .chat-fab__close { opacity: 1; transform: rotate(0); }
+.chat-fab__dot {
+  position: absolute; top: 4px; right: 4px; width: 13px; height: 13px;
+  border-radius: var(--r-full); background: #34d399; border: 2.5px solid var(--bg);
+}
+.chat-fab.is-open .chat-fab__dot { display: none; }
+
+/* đẩy cụm nút gọi/facebook lên trên nút chat */
+.fab { bottom: 92px; }
+
+/* ---------- Khung chat ---------- */
+.chat-panel {
+  position: fixed; right: 18px; bottom: 92px; z-index: var(--z-toast);
+  width: min(384px, calc(100vw - 36px));
+  height: min(620px, calc(100dvh - 130px));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(14px) scale(.97); transform-origin: bottom right;
+  transition: opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1);
+}
+.chat-panel.is-open { opacity: 1; transform: translateY(0) scale(1); }
+
+.chat-head {
+  display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+  padding: 14px 16px; background: var(--gradient); color: #fff;
+}
+.chat-head__avatar {
+  width: 40px; height: 40px; border-radius: var(--r-full); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.22);
+}
+.chat-head__avatar svg { width: 21px; height: 21px; }
+.chat-head__title { flex: 1; min-width: 0; line-height: 1.35; }
+.chat-head__title b { display: block; font-size: 15.5px; }
+.chat-head__title small { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(255,255,255,.88); }
+.chat-head__status { width: 7px; height: 7px; border-radius: var(--r-full); background: #6ee7b7; flex-shrink: 0; }
+.chat-head__btn {
+  width: 34px; height: 34px; border-radius: var(--r-full); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; transition: background .15s ease;
+}
+.chat-head__btn:hover { background: rgba(255,255,255,.2); }
+.chat-head__btn svg { width: 18px; height: 18px; }
+
+/* ---------- Vùng tin nhắn ---------- */
+.chat-body {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 18px 16px; display: flex; flex-direction: column; gap: 12px;
+  background: var(--gray-50);
+}
+.chat-msg { display: flex; align-items: flex-end; gap: 8px; max-width: 88%; animation: chatIn .26s ease both; }
+.chat-msg--user { align-self: flex-end; }
+.chat-msg--bot { align-self: flex-start; }
+@keyframes chatIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.chat-msg__avatar {
+  width: 29px; height: 29px; border-radius: var(--r-full); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gradient); color: #fff;
+}
+.chat-msg__avatar svg { width: 15px; height: 15px; }
+
+.chat-msg__text {
+  padding: 10px 14px; border-radius: 16px; font-size: 14.8px; line-height: 1.6;
+  white-space: pre-wrap; word-break: break-word;
+}
+.chat-msg--bot .chat-msg__text {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-bottom-left-radius: 5px;
+}
+.chat-msg--user .chat-msg__text {
+  background: var(--gradient); color: #fff; border-bottom-right-radius: 5px;
+}
+.chat-msg__text.is-error {
+  background: #fef2f2; color: #b91c1c; border-color: #fecaca;
+}
+:root[data-theme="dark"] .chat-msg__text.is-error {
+  background: rgba(220,38,38,.14); color: #fca5a5; border-color: rgba(220,38,38,.4);
+}
+
+/* ba chấm "đang gõ" */
+.chat-dots { display: inline-flex; gap: 4px; padding: 3px 0; }
+.chat-dots i {
+  width: 7px; height: 7px; border-radius: var(--r-full);
+  background: var(--text-muted); animation: chatDot 1.3s infinite ease-in-out;
+}
+.chat-dots i:nth-child(2) { animation-delay: .18s; }
+.chat-dots i:nth-child(3) { animation-delay: .36s; }
+@keyframes chatDot { 0%,60%,100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+
+/* ---------- Gợi ý bấm nhanh ---------- */
+.chat-chips {
+  display: flex; flex-wrap: wrap; gap: 7px; flex-shrink: 0;
+  padding: 10px 14px 0; background: var(--gray-50);
+}
+.chat-chip {
+  font-size: 13px; font-weight: 600; padding: 7px 13px;
+  border-radius: var(--r-full); border: 1px solid var(--border);
+  background: var(--surface); color: var(--green-600);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.chat-chip:hover { border-color: var(--green); transform: translateY(-1px); }
+
+/* ---------- Ô nhập ---------- */
+.chat-input {
+  display: flex; align-items: flex-end; gap: 9px; flex-shrink: 0;
+  padding: 12px 14px; background: var(--gray-50); border-top: 1px solid var(--border);
+}
+.chat-input textarea {
+  flex: 1; resize: none; max-height: 110px; padding: 11px 14px;
+  font-family: inherit; font-size: 15px; line-height: 1.5;
+  color: var(--text); background: var(--surface);
+  border: 1.5px solid var(--border); border-radius: 18px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.chat-input textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-50); }
+.chat-send {
+  width: 44px; height: 44px; border-radius: var(--r-full); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gradient); color: #fff;
+  transition: transform .15s ease, opacity .15s ease;
+}
+.chat-send:hover { transform: scale(1.06); }
+.chat-send svg { width: 19px; height: 19px; }
+
+/* ---------- Nút chốt đơn ---------- */
+.chat-cta {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex-shrink: 0;
+  padding: 0 14px 14px; background: var(--gray-50);
+}
+.chat-cta__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 0 10px; border-radius: var(--r-full);
+  font-size: 13.5px; font-weight: 700; color: #fff;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.chat-cta__btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.chat-cta__btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+.chat-cta__zalo { background: #0068ff; }
+.chat-cta__call { background: var(--gradient); }
+
+@media (max-width: 560px) {
+  .chat-panel {
+    right: 0; bottom: 0; width: 100vw;
+    height: 100dvh; max-height: 100dvh;
+    border-radius: 0; border: none;
+    transform-origin: bottom center;
+  }
+  .chat-fab { right: 14px; bottom: 14px; width: 56px; height: 56px; }
+  .fab { bottom: 82px; right: 14px; }
+}
+
 /* ---------- Utilities ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
 .text-center { text-align: center; }
 .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 32px; } .mt-8 { margin-top: 64px; }
 .hidden { display: none !important; }

@@ -1,0 +1,9 @@
+# DỮ LIỆU KIẾN THỨC CHO CHATBOT JOBO
+# Chatbot chỉ được trả lời dựa trên thông tin trong file này.
+# Anh Tùng có thể sửa/bổ sung nội dung bên dưới bất cứ lúc nào (không cần sửa code).
+
+- Tên HR: Jobo - Việc Tìm Người
+- Định vị thương hiệu: Cung ứng lao động phổ thông
+- Giải pháp cung cấp: cung cấp lao động phổ thông cho các nhà máy tại các Khu Công Nghiệp
+- Công việc nổi bật: Công nhân lắp ráp linh kiện điện tử
+- Liên hệ tư vấn: Zalo 0833996888

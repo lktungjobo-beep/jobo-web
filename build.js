@@ -17,6 +17,7 @@ const jobs = JSON.parse(read(path.join(SRC, 'data', 'jobs.json')));
 const layout = read(path.join(SRC, 'partials', 'layout.html'));
 const header = read(path.join(SRC, 'partials', 'header.html'));
 const footer = read(path.join(SRC, 'partials', 'footer.html'));
+const chatbot = read(path.join(SRC, 'partials', 'chatbot.html'));
 const jobTpl = read(path.join(SRC, 'partials', 'job-detail.html'));
 
 /* ---------- helpers ---------- */
@@ -110,6 +111,7 @@ function renderPage({ title, description, page, path: urlPath, content }) {
   let html = layout
     .replace('{{header}}', header)
     .replace('{{footer}}', footer)
+    .replace('{{chatbot}}', chatbot)
     .replace('{{content}}', body)
     .replace(/\{\{title\}\}/g, esc(title))
     .replace(/\{\{description\}\}/g, attr(description))
@@ -174,6 +176,13 @@ function build() {
   // assets
   fs.cpSync(path.join(SRC, 'assets'), path.join(DIST, 'assets'), { recursive: true });
 
+  // chatbot: cầu nối PHP + dữ liệu kiến thức + cấu hình
+  fs.cpSync(path.join(SRC, 'api'), path.join(DIST, 'api'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'chatbot_data.txt'), path.join(DIST, 'chatbot_data.txt'));
+  if (fs.existsSync(path.join(ROOT, '.env'))) {
+    fs.copyFileSync(path.join(ROOT, '.env'), path.join(DIST, '.env'));
+  }
+
   const urls = [];
 
   // static pages
@@ -204,6 +213,21 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).joi
   const htaccess = `# JOBO — Hostinger/Apache config
 Options -Indexes
 ErrorDocument 404 /404.html
+
+# ===== BẢO MẬT: chặn truy cập file cấu hình chứa API key =====
+<FilesMatch "^\\.env|^\\.env\\.example$">
+  Require all denied
+</FilesMatch>
+<Files ".env">
+  Require all denied
+</Files>
+# Apache 2.2 (dự phòng)
+<IfModule !mod_authz_core.c>
+  <Files ".env">
+    Order allow,deny
+    Deny from all
+  </Files>
+</IfModule>
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
