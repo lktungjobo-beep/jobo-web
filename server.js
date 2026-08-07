@@ -16,17 +16,22 @@ const TYPES = {
   '.ico': 'image/x-icon',
 };
 
-/* --- Đọc file .env (chỉ dùng khi chạy thử ở máy) --- */
+/* --- Đọc cấu hình: ưu tiên Biến môi trường của hosting (Hostinger), --- */
+/* --- rồi mới đến file .env cục bộ (khi chạy thử ở máy) --- */
 function loadEnv() {
   const out = {};
   const p = path.join(__dirname, '.env');
-  if (!fs.existsSync(p)) return out;
-  for (const line of fs.readFileSync(p, 'utf8').split(/\r?\n/)) {
-    const t = line.trim();
-    if (!t || t.startsWith('#')) continue;
-    const i = t.indexOf('=');
-    if (i === -1) continue;
-    out[t.slice(0, i).trim()] = t.slice(i + 1).trim().replace(/^["']|["']$/g, '');
+  if (fs.existsSync(p)) {
+    for (const line of fs.readFileSync(p, 'utf8').split(/\r?\n/)) {
+      const t = line.trim();
+      if (!t || t.startsWith('#')) continue;
+      const i = t.indexOf('=');
+      if (i === -1) continue;
+      out[t.slice(0, i).trim()] = t.slice(i + 1).trim().replace(/^["']|["']$/g, '');
+    }
+  }
+  for (const key of ['GEMINI_API_KEY', 'OPENAI_BASE_URL', 'CHAT_MODEL']) {
+    if (process.env[key]) out[key] = process.env[key];
   }
   return out;
 }
